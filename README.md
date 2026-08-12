@@ -51,6 +51,178 @@ npm 레지스트리에 게시한 이후에는 다음 명령을 사용합니다.
 npm install @xo-yeon/admin-design-system
 ```
 
+### 기본 HTML + Vanilla JavaScript + Live Server
+
+아래 예제는 `index.html`이 프로젝트 루트에 있고, VS Code Live Server가 프로젝트 루트를 그대로 서비스하는 환경을 기준으로 합니다.
+
+#### 1. 프로젝트 준비 및 패키지 설치
+
+`package.json`이 없는 프로젝트라면 먼저 생성한 뒤 디자인 시스템을 설치합니다.
+
+```bash
+npm init -y
+npm install github:xo-yeon/admin-design-system
+```
+
+이미 `package.json`이 있다면 `npm init -y`는 실행하지 않아도 됩니다. 이전 GitHub 커밋이 `package-lock.json`에 고정되어 있을 때는 최신 `main`을 다시 지정합니다.
+
+```bash
+npm install github:xo-yeon/admin-design-system#main
+```
+
+#### 2. 디자인 시스템 빌드 명령 추가
+
+프로젝트 루트의 `index.html`을 검사하도록 소비자 프로젝트의 `package.json`에 다음 script를 추가합니다. 기존 `scripts` 항목이 있다면 해당 항목을 유지한 채 `build:design-system`만 합칩니다.
+
+```json
+{
+  "scripts": {
+    "build:design-system": "ds-build --src ./index.html --out-dir ./public/vendor/design-system"
+  }
+}
+```
+
+HTML과 JavaScript가 `src` 폴더에 모여 있다면 파일 하나 대신 폴더 전체를 지정할 수 있습니다.
+
+```json
+{
+  "scripts": {
+    "build:design-system": "ds-build --src ./src --out-dir ./public/vendor/design-system"
+  }
+}
+```
+
+#### 3. HTML 작성
+
+Live Server가 프로젝트 루트를 서비스하면 브라우저 URL에도 `public` 경로가 포함됩니다. 따라서 프로젝트 루트의 `index.html`에서는 다음처럼 `./public/...` 경로를 사용합니다.
+
+```html
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Design System</title>
+
+    <!-- 공개 색상, 폰트, 간격 등의 CSS 변수 -->
+    <link
+      rel="stylesheet"
+      href="./public/vendor/design-system/tokens.css"
+    />
+
+    <!-- ds-build가 현재 HTML에서 사용한 UI만 등록하도록 생성 -->
+    <script
+      type="module"
+      src="./public/vendor/design-system/loader.js"
+    ></script>
+  </head>
+  <body>
+    <ds-input
+      id="user-input"
+      label="사용자 이름"
+      placeholder="이름을 입력하세요"
+    ></ds-input>
+
+    <ds-button id="submit-button" variant="primary">
+      저장하기
+    </ds-button>
+
+    <script type="module">
+      const input = document.getElementById("user-input");
+      const button = document.getElementById("submit-button");
+
+      input.addEventListener("ds-change", (event) => {
+        console.log("입력값:", event.detail.value);
+      });
+
+      button.addEventListener("click", () => {
+        alert(`입력된 값: ${input.value}`);
+      });
+    </script>
+  </body>
+</html>
+```
+
+`tokens.css`는 디자인 변수만 제공합니다. 실제 컴포넌트 등록과 Shadow DOM 내부 스타일 적용에는 `loader.js`가 반드시 필요합니다.
+
+#### 4. 사용한 UI 자동 빌드
+
+Live Server를 열기 전에 다음 명령을 실행합니다.
+
+```bash
+npm run build:design-system
+```
+
+위 HTML에서는 `ds-input`과 `ds-button`을 자동으로 발견하므로 다음과 같은 파일이 생성됩니다.
+
+```text
+public/vendor/design-system/
+├─ .ds-build-manifest.json
+├─ tokens.css
+├─ loader.js
+└─ elements/
+   ├─ button.js
+   ├─ input.js
+   └─ shared/
+      └─ 실행에 필요한 공통 파일
+```
+
+자동 생성된 `loader.js`는 다음과 같은 역할을 합니다. 이 파일은 직접 수정하지 않습니다.
+
+```js
+import "./elements/button.js";
+import "./elements/input.js";
+```
+
+#### 5. Live Server 실행
+
+VS Code에서 프로젝트 루트의 `index.html`을 선택하고 **Open with Live Server**를 실행합니다. 기본 설정이라면 다음과 비슷한 주소가 열립니다.
+
+```text
+http://127.0.0.1:5500/index.html
+```
+
+이때 디자인 시스템 파일의 실제 요청 주소에는 `public`이 포함됩니다.
+
+```text
+http://127.0.0.1:5500/public/vendor/design-system/tokens.css
+http://127.0.0.1:5500/public/vendor/design-system/loader.js
+```
+
+`index.html`을 `file://` 주소로 직접 열면 ES Module 로딩이 제한될 수 있으므로 반드시 Live Server와 같은 HTTP 서버로 실행합니다.
+
+#### 6. 사용하는 UI가 바뀌었을 때
+
+HTML에 새로운 컴포넌트를 추가하거나 기존 컴포넌트를 제거한 뒤 빌드 명령을 다시 실행합니다.
+
+```bash
+npm run build:design-system
+```
+
+예를 들어 `<ds-modal>`을 추가하면 Modal 파일이 자동으로 포함되고, `<ds-input>`을 모두 제거하면 다음 빌드에서 Input 전용 파일도 제거됩니다. HTML의 `tokens.css`와 `loader.js` 경로는 변경하지 않습니다. 브라우저에 이전 결과가 남아 있으면 강력 새로고침을 실행합니다.
+
+#### Live Server와 `public` 웹 루트의 경로 차이
+
+서버가 어떤 폴더를 웹 루트로 사용하는지에 따라 HTML 경로가 달라집니다.
+
+| 실행 환경 | 서버 루트 | HTML에서 사용하는 경로 |
+|---|---|---|
+| Live Server가 프로젝트 루트를 서비스 | 프로젝트 루트 | `./public/vendor/design-system/loader.js` |
+| 중첩된 HTML에서 프로젝트 루트 기준으로 접근 | 프로젝트 루트 | `/public/vendor/design-system/loader.js` |
+| Vite 등이 `public`을 웹 루트로 매핑 | `public` 폴더의 내용 | `/vendor/design-system/loader.js` |
+| 운영 서버가 `public` 폴더 자체를 웹 루트로 사용 | `public` 폴더의 내용 | `/vendor/design-system/loader.js` |
+
+CSS도 같은 규칙을 적용합니다. Live Server의 프로젝트 루트 기준 예제에서는 `./public/vendor/design-system/tokens.css`를 사용합니다.
+
+#### `standalone.js`와 `loader.js`의 차이
+
+- `standalone.js`: Button, Input, Modal 등 모든 UI를 한 번에 등록합니다.
+- `loader.js`: `ds-build`가 현재 소스에서 찾은 UI만 등록합니다.
+- 두 파일을 동시에 연결하지 않습니다.
+- 사용한 UI만 빌드하려면 `standalone.js` 대신 `loader.js`를 사용합니다.
+
+### 기존 HTML 빌드 과정에 연결
+
 소비자 프로젝트의 HTML 빌드 명령에 `ds-build`를 한 번 연결합니다. 아래 예시는 `src` 폴더를 검사하고 필요한 디자인 시스템 파일을 `public` 폴더에 생성합니다.
 
 ```json
