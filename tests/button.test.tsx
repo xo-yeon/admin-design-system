@@ -16,4 +16,18 @@ describe("Button", () => {
     fireEvent.click(button);
     expect(onClick).toHaveBeenCalledOnce();
   });
+
+  it("supports the visual variants defined by the design system", () => {
+    const { rerender } = render(<Button variant="outlined">자세히 보기</Button>);
+    expect(screen.getByRole("button", { name: "자세히 보기" })).toHaveAttribute(
+      "data-variant",
+      "outlined",
+    );
+
+    rerender(<Button variant="subtle">필터</Button>);
+    expect(screen.getByRole("button", { name: "필터" })).toHaveAttribute(
+      "data-variant",
+      "subtle",
+    );
+  });
 });

@@ -14,9 +14,9 @@
       body {
         margin: 0;
         padding: 64px 24px;
-        color: #172033;
-        background: #f4f6fa;
-        font-family: Inter, system-ui, sans-serif;
+        color: var(--ds-color-text);
+        background: var(--ds-color-surface);
+        font-family: var(--ds-font-ui);
       }
 
       main {
@@ -26,8 +26,24 @@
         margin: auto;
       }
 
+      h1 {
+        margin: 0;
+        font-family: var(--ds-font-display);
+        font-size: clamp(36px, 8vw, 48px);
+        line-height: 1.17;
+        letter-spacing: -1px;
+      }
+
+      main > p {
+        margin: 0;
+        color: var(--ds-color-brand);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
       .actions {
         display: flex;
+        flex-wrap: wrap;
         gap: 12px;
       }
 
@@ -45,6 +61,7 @@
       <ds-input id="name" label="이름" placeholder="이름을 입력하세요"></ds-input>
       <div class="actions">
         <ds-button id="open-modal" variant="primary">모달 열기</ds-button>
+        <ds-button variant="outlined">자세히 보기</ds-button>
         <ds-button variant="secondary">취소</ds-button>
       </div>
       <ds-modal id="modal" heading="저장 확인">

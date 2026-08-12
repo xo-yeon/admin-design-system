@@ -31,6 +31,7 @@ export class DsInputElement extends ReactCustomElement {
   protected renderReact() {
     return (
       <Input
+        part="input"
         label={this.getAttribute("label") ?? undefined}
         value={this.value}
         placeholder={this.getAttribute("placeholder") ?? undefined}

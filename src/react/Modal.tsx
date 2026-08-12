@@ -33,21 +33,35 @@ export function Modal({ open, heading, children, onClose, portalTarget }: ModalP
   if (!open) return null;
 
   const content = (
-    <div className="ds-modal-backdrop" role="presentation" onMouseDown={onClose}>
+    <div
+      className="ds-modal-backdrop"
+      part="backdrop"
+      role="presentation"
+      onMouseDown={onClose}
+    >
       <section
         className="ds-modal"
+        part="modal"
         role="dialog"
         aria-modal="true"
         aria-label={heading}
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <header className="ds-modal__header">
+        <header className="ds-modal__header" part="header">
           <h2>{heading}</h2>
-          <Button ref={closeButtonRef} variant="secondary" aria-label="닫기" onClick={onClose}>
+          <Button
+            ref={closeButtonRef}
+            part="close-button"
+            variant="subtle"
+            aria-label="닫기"
+            onClick={onClose}
+          >
             ×
           </Button>
         </header>
-        <div className="ds-modal__body">{children}</div>
+        <div className="ds-modal__body" part="body">
+          {children}
+        </div>
       </section>
     </div>
   );

@@ -2,7 +2,7 @@
 
 이 문서는 Admin Design System의 시각적 기준과 컴포넌트 스타일 원칙을 정의한다. 새로운 토큰이나 컴포넌트 스타일을 설계할 때 이 문서를 기본 기준으로 사용한다.
 
-> 이 디자인 시스템은 Kraken의 시각적 특성에서 영감을 받은 독립적인 프로젝트다. Kraken 전용 폰트나 기타 독점 자산은 적절한 사용 권한이 확인된 경우에만 포함한다. 권한이 없거나 폰트 파일이 제공되지 않은 환경에서는 아래에 정의된 fallback font를 사용한다.
+> 이 디자인 시스템은 Kraken의 시각적 특성에서 영감을 받은 독립적인 프로젝트다. 타이포그래피는 오픈소스 글꼴인 Pretendard를 기준으로 하며, 글꼴 파일이 로드되지 않은 환경에서는 아래에 정의된 시스템 fallback font를 사용한다.
 
 ## 1. Visual Theme and Atmosphere
 
@@ -12,7 +12,7 @@ The visual direction is a clean, trustworthy interface inspired by a professiona
 
 - Kraken Purple (`#7132f5`) as the primary brand color
 - Darker purple variants (`#5741d8`, `#5b1ecf`) for borders and deeper emphasis
-- Display and UI typography separated into two font roles
+- Pretendard-based typography with separate display and UI roles
 - Near-black (`#101114`) primary text with cool blue-gray neutrals
 - Rounded, non-pill buttons with a maximum radius of `12px`
 - Whisper-level shadows with low opacity
@@ -79,17 +79,21 @@ Do not introduce a new purple without first extending this document and the publ
 
 ### Font families
 
-- **Display:** `Kraken-Brand`, with `IBM Plex Sans`, `Helvetica`, and `Arial` fallbacks
-- **UI and body:** `Kraken-Product`, with `Helvetica Neue`, `Helvetica`, and `Arial` fallbacks
+- **Display:** `Pretendard Variable` and `Pretendard`, with Korean-capable system font fallbacks
+- **UI and body:** `Pretendard Variable` and `Pretendard`, with the same fallback stack for consistent rendering
 
 ```css
 :root {
-  --ds-font-display: "Kraken-Brand", "IBM Plex Sans", Helvetica, Arial, sans-serif;
-  --ds-font-ui: "Kraken-Product", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ds-font-display: "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI",
+    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --ds-font-ui: "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI",
+    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
 }
 ```
 
-The package must not distribute `Kraken-Brand` or `Kraken-Product` font files unless their license explicitly permits redistribution. Applications may supply those fonts themselves; otherwise the fallback stack must render correctly.
+Pretendard is distributed under the SIL Open Font License 1.1. The design system defines its font-family contract through public CSS variables, but does not require a remote CDN. Applications may self-host the Pretendard webfont or override `--ds-font-display` and `--ds-font-ui`; the fallback stack must remain usable when the webfont is not loaded.
 
 ### Type hierarchy
 
@@ -112,7 +116,7 @@ The package must not distribute `Kraken-Brand` or `Kraken-Product` font files un
 - Use the UI family for controls, navigation, labels, body text, and data-heavy interfaces.
 - Maintain negative tracking only on display headings.
 - Avoid using the `7px` micro style for essential information or interactive labels.
-- Body copy must remain readable when proprietary fonts are unavailable.
+- Body copy must remain readable when the Pretendard webfont is unavailable.
 
 ## 4. Component Styling
 
@@ -241,8 +245,8 @@ Use shadows sparingly. Borders and surface contrast should establish most hierar
 - Do not use pill styling for standard buttons.
 - Do not introduce purples outside the documented scale.
 - Do not use large, dark shadows as a default elevation treatment.
-- Do not bundle proprietary font files without confirmed redistribution rights.
-- Do not rely on a proprietary font being installed for layout correctness.
+- Do not rely on Pretendard being installed locally; load it as a webfont when exact typography is required.
+- Do not remove Korean-capable system fonts from the fallback stack.
 - Do not expose Shadow DOM implementation classes as public theming APIs.
 
 ## 8. Responsive Behavior

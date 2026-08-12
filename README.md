@@ -88,3 +88,24 @@ export function SaveButton() {
 ```
 
 React용 빌드는 소비자 프로젝트의 React를 사용하고, HTML용 빌드만 자체 React 런타임을 포함합니다.
+
+## 버튼 변형
+
+React와 일반 HTML에서 같은 `variant` 이름을 사용합니다.
+
+```tsx
+<Button variant="primary">저장</Button>
+<Button variant="outlined">자세히 보기</Button>
+<Button variant="subtle">필터</Button>
+<Button variant="white">계정 보기</Button>
+<Button variant="secondary">취소</Button>
+<Button variant="danger">삭제</Button>
+```
+
+```html
+<ds-button variant="primary">저장</ds-button>
+<ds-button variant="outlined">자세히 보기</ds-button>
+<ds-button variant="subtle">필터</ds-button>
+```
+
+기본 테마는 Purple `#7132f5`, near-black `#101114`, 12px control radius를 사용합니다. 색상과 글꼴은 `tokens.css`의 `--ds-*` CSS 변수로 재정의할 수 있으며 자세한 시각 기준은 `DESIGN.md`를 참고합니다.

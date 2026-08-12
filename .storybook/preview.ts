@@ -13,11 +13,12 @@ const preview: Preview = {
       expanded: true,
     },
     backgrounds: {
-      default: "canvas",
+      default: "white",
       values: [
-        { name: "canvas", value: "#f4f6fa" },
         { name: "white", value: "#ffffff" },
-        { name: "dark", value: "#172033" },
+        { name: "soft", value: "#f8f7fb" },
+        { name: "brand", value: "#7132f5" },
+        { name: "dark", value: "#101114" },
       ],
     },
   },

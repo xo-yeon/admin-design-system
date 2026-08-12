@@ -17,6 +17,7 @@ export class DsButtonElement extends ReactCustomElement {
       <Button
         variant={variant}
         type={type}
+        part="button"
         disabled={this.hasAttribute("disabled")}
         aria-label={this.getAttribute("aria-label") ?? undefined}
       >
