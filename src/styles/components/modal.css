@@ -1,0 +1,37 @@
+.ds-modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(13 23 40 / 48%);
+  font-family: var(--ds-font-family, Inter, ui-sans-serif, system-ui, sans-serif);
+}
+
+.ds-modal {
+  width: min(480px, 100%);
+  overflow: hidden;
+  color: var(--ds-color-text, #172033);
+  border-radius: calc(var(--ds-radius-md, 8px) * 1.5);
+  background: var(--ds-color-surface, #fff);
+  box-shadow: var(--ds-shadow-modal, 0 24px 64px rgb(22 34 58 / 24%));
+}
+
+.ds-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--ds-color-border, #cfd6e4);
+}
+
+.ds-modal__header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.ds-modal__body {
+  padding: 24px;
+}

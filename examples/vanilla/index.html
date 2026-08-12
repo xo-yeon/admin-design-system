@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Design System — Vanilla HTML</title>
+    <link rel="stylesheet" href="./vendor/design-system/tokens.css" />
+    <script type="module">
+      import "./vendor/design-system/elements/button.js";
+      import "./vendor/design-system/elements/input.js";
+      import "./vendor/design-system/elements/modal.js";
+    </script>
+    <style>
+      body {
+        margin: 0;
+        padding: 64px 24px;
+        color: #172033;
+        background: #f4f6fa;
+        font-family: Inter, system-ui, sans-serif;
+      }
+
+      main {
+        display: grid;
+        gap: 20px;
+        width: min(640px, 100%);
+        margin: auto;
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+      }
+
+      /* Shadow DOM 내부의 button/input에는 적용되지 않습니다. */
+      button,
+      input {
+        background: hotpink !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>Vanilla HTML + JavaScript</p>
+      <h1>Shadow DOM 소비 예제</h1>
+      <ds-input id="name" label="이름" placeholder="이름을 입력하세요"></ds-input>
+      <div class="actions">
+        <ds-button id="open-modal" variant="primary">모달 열기</ds-button>
+        <ds-button variant="secondary">취소</ds-button>
+      </div>
+      <ds-modal id="modal" heading="저장 확인">
+        <p>Web Component 안에서 React가 렌더링하고 있습니다.</p>
+      </ds-modal>
+    </main>
+
+    <script>
+      document.getElementById("open-modal").addEventListener("click", () => {
+        document.getElementById("modal").open = true;
+      });
+    </script>
+  </body>
+</html>

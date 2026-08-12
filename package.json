@@ -1,0 +1,104 @@
+{
+  "name": "@xo-yeon/admin-design-system",
+  "version": "0.1.0",
+  "description": "React-authored design system for React and vanilla HTML consumers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xo-yeon/admin-design-system.git"
+  },
+  "homepage": "https://github.com/xo-yeon/admin-design-system#readme",
+  "bugs": {
+    "url": "https://github.com/xo-yeon/admin-design-system/issues"
+  },
+  "type": "module",
+  "files": [
+    "bin",
+    "dist",
+    "README.md"
+  ],
+  "bin": {
+    "ds-copy": "./bin/ds-copy.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/elements/index.d.ts",
+      "import": "./dist/elements/index.js"
+    },
+    "./standalone": {
+      "types": "./dist/types/standalone.d.ts",
+      "import": "./dist/standalone.js"
+    },
+    "./elements/*": {
+      "types": "./dist/types/elements/ds-*.d.ts",
+      "import": "./dist/elements/*.js"
+    },
+    "./react": {
+      "types": "./dist/types/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./react/button": {
+      "types": "./dist/types/entries/react/button.d.ts",
+      "import": "./dist/react/button.js"
+    },
+    "./react/input": {
+      "types": "./dist/types/entries/react/input.d.ts",
+      "import": "./dist/react/input.js"
+    },
+    "./react/modal": {
+      "types": "./dist/types/entries/react/modal.d.ts",
+      "import": "./dist/react/modal.js"
+    },
+    "./react.css": "./dist/react/react.css",
+    "./tokens.css": "./dist/tokens.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:html": "npm run build && node ./bin/ds-copy.mjs button input modal --out-dir ./examples/vanilla/vendor/design-system && vite ./examples/vanilla",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "clean": "node ./scripts/clean.mjs",
+    "build:react": "vite build --config vite.react.config.ts",
+    "build:elements": "vite build --config vite.elements.config.ts",
+    "build:standalone": "vite build --config vite.standalone.config.ts",
+    "build:tokens": "node ./scripts/copy-tokens.mjs",
+    "build:types": "tsc -p tsconfig.build.json",
+    "build": "npm run clean && npm run build:react && npm run build:elements && npm run build:standalone && npm run build:tokens && npm run build:types",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^10.5.7",
+    "@storybook/addon-docs": "^10.5.7",
+    "@storybook/react-vite": "^10.5.7",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^6.0.5",
+    "jsdom": "^29.1.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "storybook": "^10.5.7",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.1",
+    "vitest": "^4.1.10"
+  }
+}
