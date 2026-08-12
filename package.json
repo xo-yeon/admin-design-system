@@ -17,7 +17,8 @@
     "README.md"
   ],
   "bin": {
-    "ds-copy": "./bin/ds-copy.mjs"
+    "ds-copy": "./bin/ds-copy.mjs",
+    "ds-build": "./bin/ds-build.mjs"
   },
   "exports": {
     ".": {

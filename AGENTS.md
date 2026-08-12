@@ -56,7 +56,7 @@ src/styles/components/example.css
 - `vite.react.config.ts`: React 컴포넌트별 엔트리
 - `vite.elements.config.ts`: Custom Element별 엔트리
 - `package.json`: 공개 `exports`
-- `bin/ds-copy.mjs`: 선택 복사가 허용되는 컴포넌트 목록
+- `bin/copy-assets.mjs`: `ds-copy`와 `ds-build`가 공유하는 컴포넌트 목록과 자산 복사 로직
 - `README.md`와 `examples/vanilla/index.html`: 공개 사용법이 달라질 때 갱신
 
 ## 4. React 코드 규칙
@@ -134,6 +134,7 @@ src/styles/components/example.css
 - `standalone.js`는 모든 Custom Element를 등록하는 편의 번들이다.
 - 컴포넌트별 Elements 엔트리는 필요한 공유 청크만 import해야 한다.
 - `ds-copy`는 요청한 컴포넌트와 실제 import 의존 파일만 복사해야 한다.
+- `ds-build`는 소비자 소스에서 발견한 `ds-*` 컴포넌트와 명시적 include 항목만 빌드하고, 관리 대상이 아닌 파일을 삭제하지 않아야 한다.
 - 새 공개 진입점을 추가하면 JavaScript, 타입 선언, `package.json#exports`가 모두 일치하는지 확인한다.
 - npm 패키지에는 `bin/`, `dist/`, `README.md`만 포함한다.
 - 패키지 이름은 `@xo-yeon/admin-design-system`을 사용한다.
