@@ -1,36 +1,46 @@
 :root {
-  --ds-color-primary: #7132f5;
-  --ds-color-primary-hover: #5741d8;
+  --ds-color-primary: #7367f0;
+  --ds-color-primary-hover: #685dd8;
   --ds-color-brand: var(--ds-color-primary);
   --ds-color-brand-dark: var(--ds-color-primary-hover);
-  --ds-color-brand-deep: #5b1ecf;
-  --ds-color-brand-subtle: rgb(133 91 251 / 16%);
-  --ds-color-danger: #d92d20;
-  --ds-color-success: #149e61;
-  --ds-color-success-dark: #026b3f;
-  --ds-color-success-subtle: rgb(20 158 97 / 16%);
+  --ds-color-brand-deep: #5f55c8;
+  --ds-color-brand-subtle: #e9e7fd;
+  --ds-color-brand-soft: #f4f3fe;
+  --ds-color-danger: #ea5455;
+  --ds-color-danger-subtle: #fce4e4;
+  --ds-color-warning: #ff9f43;
+  --ds-color-warning-subtle: #fff0e1;
+  --ds-color-info: #00cfe8;
+  --ds-color-info-subtle: #d6f7fb;
+  --ds-color-success: #28c76f;
+  --ds-color-success-dark: #20a65a;
+  --ds-color-success-subtle: #ddf6e8;
 
   --ds-color-surface: #ffffff;
-  --ds-color-text: #101114;
-  --ds-color-text-secondary: #9497a9;
-  --ds-color-muted: var(--ds-color-text-secondary);
-  --ds-color-neutral: #686b82;
-  --ds-color-neutral-dark: #484b5e;
-  --ds-color-neutral-subtle: rgb(104 107 130 / 12%);
-  --ds-color-secondary-subtle: rgb(148 151 169 / 8%);
-  --ds-color-border: #dedee5;
+  --ds-color-canvas: #f8f7fa;
+  --ds-color-text: #6f6b7d;
+  --ds-color-heading: #5d596c;
+  --ds-color-text-secondary: #a5a3ae;
+  --ds-color-muted: #a8aaae;
+  --ds-color-neutral: #6f6b7d;
+  --ds-color-neutral-dark: #5d596c;
+  --ds-color-neutral-subtle: #f4f4f5;
+  --ds-color-secondary-subtle: #f8f8f8;
+  --ds-color-disabled: #f2f2f3;
+  --ds-color-border: #dbdade;
 
-  --ds-radius-xs: 3px;
-  --ds-radius-sm: 6px;
-  --ds-radius-md: 8px;
-  --ds-radius-lg: 10px;
-  --ds-radius-control: 12px;
-  --ds-radius-surface: 16px;
+  --ds-radius-xs: 4px;
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 6px;
+  --ds-radius-control: 6px;
+  --ds-radius-surface: 6px;
   --ds-radius-pill: 9999px;
 
-  --ds-shadow-subtle: rgb(0 0 0 / 3%) 0 4px 24px;
-  --ds-shadow-micro: rgb(16 24 40 / 4%) 0 1px 4px;
-  --ds-shadow-modal: rgb(16 17 20 / 12%) 0 24px 64px;
+  --ds-shadow-subtle: 0 4px 18px rgb(75 70 92 / 10%);
+  --ds-shadow-micro: 0 2px 4px rgb(165 163 174 / 30%);
+  --ds-shadow-navigation: 0 2px 4px rgb(165 163 174 / 30%);
+  --ds-shadow-modal: 0 5px 20px rgb(75 70 92 / 40%);
 
   --ds-font-display: "Pretendard Variable", Pretendard, -apple-system,
     BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI",
@@ -40,6 +50,12 @@
     "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
   --ds-font-family: var(--ds-font-ui);
 
-  --ds-focus-ring: 0 0 0 3px rgb(113 50 245 / 24%);
-  --ds-transition-fast: 140ms ease;
+  --ds-focus-ring: 0 0 0 3px rgb(115 103 240 / 16%);
+  --ds-transition-fast: 150ms ease-in-out;
+  --ds-control-height: 38px;
+
+  --ds-layout-sidebar-width: 260px;
+  --ds-layout-sidebar-collapsed-width: 84px;
+  --ds-layout-header-height: 62px;
+  --ds-layout-content-max: 1440px;
 }

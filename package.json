@@ -1,6 +1,6 @@
 {
   "name": "@xo-yeon/admin-design-system",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "React-authored design system for React and vanilla HTML consumers",
   "repository": {
     "type": "git",
@@ -29,6 +29,10 @@
       "types": "./dist/types/standalone.d.ts",
       "import": "./dist/standalone.js"
     },
+    "./theme": {
+      "types": "./dist/types/theme.d.ts",
+      "import": "./dist/elements/theme.js"
+    },
     "./elements/*": {
       "types": "./dist/types/elements/ds-*.d.ts",
       "import": "./dist/elements/*.js"
@@ -49,13 +53,57 @@
       "types": "./dist/types/entries/react/modal.d.ts",
       "import": "./dist/react/modal.js"
     },
+    "./react/select": {
+      "types": "./dist/types/entries/react/select.d.ts",
+      "import": "./dist/react/select.js"
+    },
+    "./react/date-time": {
+      "types": "./dist/types/entries/react/date-time.d.ts",
+      "import": "./dist/react/date-time.js"
+    },
+    "./react/drop-box": {
+      "types": "./dist/types/entries/react/drop-box.d.ts",
+      "import": "./dist/react/drop-box.js"
+    },
+    "./react/card": {
+      "types": "./dist/types/entries/react/card.d.ts",
+      "import": "./dist/react/card.js"
+    },
+    "./react/list": {
+      "types": "./dist/types/entries/react/list.d.ts",
+      "import": "./dist/react/list.js"
+    },
+    "./react/alert": {
+      "types": "./dist/types/entries/react/alert.d.ts",
+      "import": "./dist/react/alert.js"
+    },
+    "./react/spinner": {
+      "types": "./dist/types/entries/react/spinner.d.ts",
+      "import": "./dist/react/spinner.js"
+    },
+    "./react/side-navigation": {
+      "types": "./dist/types/entries/react/side-navigation.d.ts",
+      "import": "./dist/react/side-navigation.js"
+    },
+    "./react/header": {
+      "types": "./dist/types/entries/react/header.d.ts",
+      "import": "./dist/react/header.js"
+    },
+    "./react/footer": {
+      "types": "./dist/types/entries/react/footer.d.ts",
+      "import": "./dist/react/footer.js"
+    },
+    "./react/main": {
+      "types": "./dist/types/entries/react/main.d.ts",
+      "import": "./dist/react/main.js"
+    },
     "./react.css": "./dist/react/react.css",
     "./tokens.css": "./dist/tokens.css"
   },
   "scripts": {
     "dev": "vite",
-    "dev:html": "npm run build && node ./bin/ds-copy.mjs button input modal --out-dir ./examples/vanilla/vendor/design-system && vite ./examples/vanilla",
-    "storybook": "storybook dev -p 6006",
+    "dev:html": "npm run build && node ./bin/ds-copy.mjs all --out-dir ./examples/vanilla/vendor/design-system && vite ./examples/vanilla",
+    "storybook": "storybook dev -p 6006 --initial-path=/docs/%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0--docs",
     "build-storybook": "storybook build",
     "clean": "node ./scripts/clean.mjs",
     "build:react": "vite build --config vite.react.config.ts",

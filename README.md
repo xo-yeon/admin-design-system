@@ -115,6 +115,11 @@ Live Server가 프로젝트 루트를 서비스하면 브라우저 URL에도 `pu
       type="module"
       src="./public/vendor/design-system/loader.js"
     ></script>
+
+    <!-- loader.js 다음에 한 번 호출하면 모든 ds-* 요소에 적용됩니다. -->
+    <script type="module">
+      window.AdminDesignSystem.setTheme({ primary: "#2563eb" });
+    </script>
   </head>
   <body>
     <ds-input
@@ -144,6 +149,8 @@ Live Server가 프로젝트 루트를 서비스하면 브라우저 URL에도 `pu
 ```
 
 `tokens.css`는 디자인 변수만 제공합니다. 실제 컴포넌트 등록과 Shadow DOM 내부 스타일 적용에는 `loader.js`가 반드시 필요합니다.
+
+`setTheme()`은 지정한 primary를 버튼, 링크, 선택 상태, Spinner와 focus ring에 공통 적용합니다. hover와 옅은 배경색은 primary에서 자동으로 만들어지므로 요소마다 색상을 설정할 필요가 없습니다.
 
 #### 4. 사용한 UI 자동 빌드
 
@@ -280,6 +287,155 @@ ds-build --src ./src --out-dir ./public/vendor/design-system --include modal
 npx ds-copy button input --out-dir ./public/vendor/design-system
 ```
 
+## 전체 Primary 색상 설정
+
+HTML용 `standalone.js` 또는 `loader.js`가 로드되면 전역 `window.AdminDesignSystem` API를 사용할 수 있습니다. 패키지 스크립트 바로 다음의 module script에서 한 번 설정하면 문서 안의 모든 `ds-*` 요소가 같은 primary 테마를 상속합니다.
+
+```html
+<link rel="stylesheet" href="/vendor/design-system/tokens.css" />
+<script type="module" src="/vendor/design-system/loader.js"></script>
+
+<script type="module">
+  window.AdminDesignSystem.setTheme({
+    primary: "#2563eb"
+  });
+</script>
+```
+
+hover 색상을 직접 지정하고 싶을 때만 `primaryHover`를 추가합니다. 생략하면 primary보다 어두운 색을 자동으로 사용합니다.
+
+```js
+window.AdminDesignSystem.setTheme({
+  primary: "#2563eb",
+  primaryHover: "#1d4ed8",
+});
+```
+
+페이지 일부에만 다른 테마가 필요하면 두 번째 인자로 컨테이너를 전달합니다. 해당 컨테이너 안의 컴포넌트에만 CSS 변수 상속으로 적용됩니다.
+
+```html
+<section id="partner-admin">
+  <ds-button>파트너 저장</ds-button>
+</section>
+
+<script type="module">
+  const partnerAdmin = document.getElementById("partner-admin");
+  window.AdminDesignSystem.setTheme(
+    { primary: "#0f9d58" },
+    partnerAdmin,
+  );
+</script>
+```
+
+기본 Purple 테마로 되돌릴 때는 `resetTheme()`을 사용합니다.
+
+```js
+window.AdminDesignSystem.resetTheme();
+```
+
+React 또는 번들러 환경에서도 같은 API를 선택적으로 import할 수 있습니다.
+
+```ts
+import { setTheme } from "@xo-yeon/admin-design-system/theme";
+
+setTheme({ primary: "#2563eb" });
+```
+
+## 제공 컴포넌트
+
+외부 라이브러리를 사용하는 Grid·Table·Editor를 제외하고 다음 UI를 제공합니다. React와 기본 HTML에서 같은 기능을 사용합니다.
+
+| 분류 | React | 기본 HTML 태그 | 주요 속성 |
+|---|---|---|---|
+| 레이아웃 | `SideNavigation` | `<ds-side-navigation>` | `label`, `collapsed`; `brand`·`footer` slot |
+| 레이아웃 | `Header` | `<ds-header>` | `heading`, `description`, `menu-button`, `menu-expanded`; `actions` slot |
+| 레이아웃 | `Footer` | `<ds-footer>` | `copyright`; `actions` slot |
+| 레이아웃 | `Main` | `<ds-main>` | `max-width="none|sm|md|lg"`, `no-padding` |
+| 입력 | `Select` | `<ds-select>` | `label`, `name`, `value`, `placeholder`, `required`, `disabled`, `error` |
+| 입력 | `DateTime` | `<ds-date-time>` | `mode="date|time|datetime-local"`, `min`, `max`, `value`, `name` |
+| 입력 | `DropBox` | `<ds-drop-box>` | `label`, `hint`, `name`, `accept`, `multiple`, `required`, `disabled` |
+| 입력 | `Input` | `<ds-input>` | `type`, `label`, `name`, `value`, `placeholder`, `required`, `disabled`, `error` |
+| 액션 | `Button` | `<ds-button>` | `variant`, `type`, `disabled` |
+| 콘텐츠 | `Card` | `<ds-card>` | `heading`, `description`, `interactive`, `selected`; `footer` slot |
+| 콘텐츠 | `List` | `<ds-list>` | `selectable`; 바로 아래 `<li data-value="...">` 사용 |
+| 피드백 | `Modal` | `<ds-modal>` | `open`, `heading` |
+| 피드백 | `Alert` | `<ds-alert>` | `variant="info|success|warning|danger"`, `heading`, `dismissible` |
+| 피드백 | `Spinner` | `<ds-spinner>` | `label`, `size="sm|md|lg"` |
+
+Select의 옵션은 일반 HTML의 `<option>`을 그대로 사용합니다.
+
+```html
+<ds-select id="status" label="상태" name="status" placeholder="상태 선택">
+  <option value="active">활성</option>
+  <option value="inactive">비활성</option>
+</ds-select>
+```
+
+레이아웃의 named slot은 `slot` 속성으로 전달합니다.
+
+```html
+<ds-side-navigation id="navigation">
+  <strong slot="brand">Admin</strong>
+  <a href="/dashboard">대시보드</a>
+  <span slot="footer">관리자 계정</span>
+</ds-side-navigation>
+
+<ds-header heading="사용자 관리" description="사용자와 권한을 관리합니다." menu-button>
+  <ds-button slot="actions">사용자 추가</ds-button>
+</ds-header>
+```
+
+## 기본 HTML 이벤트 연결
+
+백엔드 렌더링 페이지에서도 쉽게 연결할 수 있도록 모든 추가 이벤트는 DOM의 `CustomEvent`로 제공합니다. 이벤트는 Shadow DOM 밖으로 전달되고 상위 요소로 버블링하므로 각 컴포넌트에 콜백을 주입하지 않아도 됩니다.
+
+| 컴포넌트 | 이벤트 | `event.detail` |
+|---|---|---|
+| `<ds-button>`, interactive `<ds-card>` | 표준 `click` | 표준 `MouseEvent` |
+| `<ds-input>` | `ds-change` | `{ value, name }` |
+| `<ds-select>` | `ds-change` | `{ value, label, name }` |
+| `<ds-date-time>` | `ds-change` | `{ value, name, mode }` |
+| `<ds-drop-box>` | `ds-change` | `{ files, names, name }` |
+| `<ds-list selectable>` | `ds-select` | `{ value, label, index }` |
+| `<ds-side-navigation>` | `ds-toggle` | `{ collapsed }` |
+| `<ds-header menu-button>` | `ds-menu-toggle` | `{ expanded }` |
+| `<ds-modal>` | `ds-close` | `{ reason: "escape" | "backdrop" | "close-button" }` |
+| `<ds-alert dismissible>` | `ds-close` | `{ reason: "dismiss" }` |
+
+개별 컴포넌트 또는 상위 컨테이너 하나에 이벤트를 연결할 수 있습니다.
+
+```html
+<div id="admin-page">
+  <ds-input name="userName" label="사용자 이름"></ds-input>
+  <ds-select id="role" name="role" label="권한">
+    <option value="admin">관리자</option>
+    <option value="viewer">조회자</option>
+  </ds-select>
+  <ds-button id="save-user">저장</ds-button>
+</div>
+
+<script type="module">
+  const page = document.getElementById("admin-page");
+  const formState = {};
+
+  page.addEventListener("ds-change", (event) => {
+    formState[event.detail.name] = event.detail.value;
+  });
+
+  page.addEventListener("click", async (event) => {
+    if (event.target.closest("#save-user")) {
+      await fetch("/api/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formState),
+      });
+    }
+  });
+</script>
+```
+
+입력 계열은 지원 브라우저에서 form-associated Custom Element로 동작하므로 일반 `<form>`과 `FormData`에도 연결할 수 있습니다. JavaScript에서는 각 요소의 `value` 또는 Drop Box의 `files` 프로퍼티를 사용할 수 있습니다.
+
 ## React에서 사용
 
 ```tsx
@@ -312,4 +468,4 @@ React와 일반 HTML에서 같은 `variant` 이름을 사용합니다.
 <ds-button variant="subtle">필터</ds-button>
 ```
 
-기본 테마는 Purple `#7132f5`, near-black `#101114`, 12px control radius를 사용합니다. 색상과 글꼴은 `tokens.css`의 `--ds-*` CSS 변수로 재정의할 수 있으며 자세한 시각 기준은 `DESIGN.md`를 참고합니다.
+기본 테마는 백오피스 기준 Purple `#7367f0`, 회보라색 본문 `#6f6b7d`, `6px` control radius와 `15px` UI 밀도를 사용합니다. 전체 primary는 `setTheme()`으로, 그 밖의 색상과 글꼴은 `tokens.css`의 `--ds-*` CSS 변수로 재정의할 수 있으며 자세한 시각 기준은 `DESIGN.md`를 참고합니다.

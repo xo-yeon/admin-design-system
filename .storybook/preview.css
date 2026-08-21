@@ -4,10 +4,10 @@
 
 body {
   color: var(--ds-color-text);
-  background: var(--ds-color-surface);
+  background: var(--ds-color-canvas);
   font-family: var(--ds-font-ui);
 }
 
 .docs-story {
-  background: var(--ds-color-surface);
+  background: var(--ds-color-canvas);
 }

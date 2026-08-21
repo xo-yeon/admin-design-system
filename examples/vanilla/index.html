@@ -5,74 +5,95 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin Design System — Vanilla HTML</title>
     <link rel="stylesheet" href="./vendor/design-system/tokens.css" />
+    <script type="module" src="./vendor/design-system/standalone.js"></script>
     <script type="module">
-      import "./vendor/design-system/elements/button.js";
-      import "./vendor/design-system/elements/input.js";
-      import "./vendor/design-system/elements/modal.js";
+      window.AdminDesignSystem.setTheme({ primary: "#7367f0" });
     </script>
     <style>
-      body {
-        margin: 0;
-        padding: 64px 24px;
-        color: var(--ds-color-text);
-        background: var(--ds-color-surface);
-        font-family: var(--ds-font-ui);
-      }
-
-      main {
-        display: grid;
-        gap: 20px;
-        width: min(640px, 100%);
-        margin: auto;
-      }
-
-      h1 {
-        margin: 0;
-        font-family: var(--ds-font-display);
-        font-size: clamp(36px, 8vw, 48px);
-        line-height: 1.17;
-        letter-spacing: -1px;
-      }
-
-      main > p {
-        margin: 0;
-        color: var(--ds-color-brand);
-        font-size: 14px;
-        font-weight: 700;
-      }
-
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-
-      /* Shadow DOM 내부의 button/input에는 적용되지 않습니다. */
-      button,
-      input {
-        background: hotpink !important;
-      }
+      * { box-sizing: border-box; }
+      body { margin: 0; color: var(--ds-color-text); background: var(--ds-color-canvas); font-family: var(--ds-font-ui); }
+      .app { display: grid; grid-template-columns: auto 1fr; height: 100vh; min-height: 100vh; }
+      ds-side-navigation { position: sticky; top: 0; height: 100vh; }
+      .shell { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; background: var(--ds-color-canvas); }
+      .content { display: grid; gap: 24px; }
+      .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .event-log { margin: 0; padding: 14px; overflow: auto; border-radius: 6px; background: #2f2b3a; color: #fff; font: 12px/1.5 monospace; }
+      @media (max-width: 768px) { .app { grid-template-columns: 1fr; } ds-side-navigation { display: none; } .form-grid { grid-template-columns: 1fr; } }
     </style>
   </head>
   <body>
-    <main>
-      <p>Vanilla HTML + JavaScript</p>
-      <h1>Shadow DOM 소비 예제</h1>
-      <ds-input id="name" label="이름" placeholder="이름을 입력하세요"></ds-input>
-      <div class="actions">
-        <ds-button id="open-modal" variant="primary">모달 열기</ds-button>
-        <ds-button variant="outlined">자세히 보기</ds-button>
-        <ds-button variant="secondary">취소</ds-button>
-      </div>
-      <ds-modal id="modal" heading="저장 확인">
-        <p>Web Component 안에서 React가 렌더링하고 있습니다.</p>
-      </ds-modal>
-    </main>
+    <div class="app" id="admin-app">
+      <ds-side-navigation id="navigation">
+        <strong slot="brand">Admin DS</strong>
+        <a href="#dashboard" aria-current="page">대시보드</a>
+        <a href="#users">사용자</a>
+        <a href="#settings">설정</a>
+        <span slot="footer">관리자 계정</span>
+      </ds-side-navigation>
 
-    <script>
-      document.getElementById("open-modal").addEventListener("click", () => {
-        document.getElementById("modal").open = true;
-      });
+      <div class="shell">
+        <ds-header heading="사용자 관리" description="사용자 정보와 권한을 관리합니다." menu-button>
+          <ds-button slot="actions" id="open-modal" variant="primary">사용자 추가</ds-button>
+        </ds-header>
+
+        <ds-main>
+          <div class="content">
+            <ds-alert variant="info" heading="이벤트 예제" dismissible>
+              아래 입력을 변경하면 CustomEvent 내용이 표시됩니다.
+            </ds-alert>
+
+            <ds-card heading="사용자 정보" description="기본 HTML과 Vanilla JavaScript만 사용합니다.">
+              <div class="form-grid">
+                <ds-input name="userName" label="사용자 이름" placeholder="이름을 입력하세요"></ds-input>
+                <ds-select name="role" label="권한" placeholder="권한 선택">
+                  <option value="admin">관리자</option>
+                  <option value="viewer">조회자</option>
+                </ds-select>
+                <ds-date-time name="joinedAt" label="가입 일시"></ds-date-time>
+                <ds-drop-box name="attachments" label="첨부 파일" accept=".png,.jpg,.pdf"></ds-drop-box>
+              </div>
+              <div slot="footer" class="actions">
+                <ds-button id="save" variant="primary">저장</ds-button>
+                <ds-button variant="outlined">취소</ds-button>
+              </div>
+            </ds-card>
+
+            <ds-list selectable>
+              <li data-value="notice">공지사항</li>
+              <li data-value="faq">자주 묻는 질문</li>
+              <li data-value="support">고객 문의</li>
+            </ds-list>
+
+            <ds-spinner label="데이터를 불러오는 중" size="sm"></ds-spinner>
+            <pre class="event-log" id="event-log">이벤트를 기다리는 중...</pre>
+          </div>
+        </ds-main>
+
+        <ds-footer copyright="© 2026 Admin Design System"></ds-footer>
+      </div>
+    </div>
+
+    <ds-modal id="modal" heading="사용자 추가">
+      <p>백엔드 저장 로직을 표준 click 및 ds-change 이벤트에 연결할 수 있습니다.</p>
+    </ds-modal>
+
+    <script type="module">
+      const log = document.getElementById("event-log");
+      const modal = document.getElementById("modal");
+      const writeEvent = (event) => {
+        const detail = event.detail?.files
+          ? { ...event.detail, files: event.detail.names }
+          : event.detail ?? {};
+        log.textContent = `${event.type}\n${JSON.stringify(detail, null, 2)}`;
+      };
+
+      for (const eventName of ["ds-change", "ds-select", "ds-toggle", "ds-menu-toggle", "ds-close"]) {
+        document.addEventListener(eventName, writeEvent);
+      }
+
+      document.getElementById("open-modal").addEventListener("click", () => { modal.open = true; });
+      document.getElementById("save").addEventListener("click", () => { log.textContent = "click\n저장 API를 호출할 수 있습니다."; });
     </script>
   </body>
 </html>

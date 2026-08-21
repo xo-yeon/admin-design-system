@@ -1,316 +1,271 @@
-# Design System Inspired by Kraken
+# Admin Design System Visual Guide
 
-이 문서는 Admin Design System의 시각적 기준과 컴포넌트 스타일 원칙을 정의한다. 새로운 토큰이나 컴포넌트 스타일을 설계할 때 이 문서를 기본 기준으로 사용한다.
+이 문서는 Admin Design System의 공개 시각 언어와 컴포넌트 스타일 원칙을 정의한다. 색상·밀도·레이아웃은 `cookierunbraverse.com_backoffice-main`의 실제 백오피스 화면과 `theme-default` 스타일을 기준으로 정리했다.
 
-> 이 디자인 시스템은 Kraken의 시각적 특성에서 영감을 받은 독립적인 프로젝트다. 타이포그래피는 오픈소스 글꼴인 Pretendard를 기준으로 하며, 글꼴 파일이 로드되지 않은 환경에서는 아래에 정의된 시스템 fallback font를 사용한다.
+참고 프로젝트의 UI 구조와 수치를 디자인 시스템에 맞게 재해석하며, 원본 템플릿의 클래스나 Bootstrap 구현에는 의존하지 않는다. React와 Vanilla HTML 모두 아래 `--ds-*` 공개 토큰과 동일한 컴포넌트 CSS를 사용한다.
 
-## 1. Visual Theme and Atmosphere
+## 1. Visual Direction
 
-The visual direction is a clean, trustworthy interface inspired by a professional crypto exchange. Purple is the commanding brand color and is paired with white surfaces, near-black text, and a cool blue-gray neutral scale.
+데이터와 관리 기능을 빠르게 탐색할 수 있는 밝고 조밀한 백오피스 UI를 지향한다.
 
-### Key characteristics
+- 연한 회보라색 캔버스(`#f8f7fa`) 위에 흰색 패널을 배치한다.
+- 주요 액션과 현재 선택 상태에는 보라색(`#7367f0`)을 사용한다.
+- 본문은 부드러운 회보라색(`#6f6b7d`), 제목은 더 진한 색(`#5d596c`)으로 구분한다.
+- 컨트롤은 `15px` 중심의 조밀한 밀도와 `6px` 반경을 사용한다.
+- 카드, 헤더, 사이드바는 얕고 넓은 보라색 계열 그림자로 구분한다.
+- 장식보다 폼, 목록, 상태, 액션의 정보 위계를 우선한다.
 
-- Kraken Purple (`#7132f5`) as the primary brand color
-- Darker purple variants (`#5741d8`, `#5b1ecf`) for borders and deeper emphasis
-- Pretendard-based typography with separate display and UI roles
-- Near-black (`#101114`) primary text with cool blue-gray neutrals
-- Rounded, non-pill buttons with a maximum radius of `12px`
-- Whisper-level shadows with low opacity
-- Green (`#149e61`) for positive and success states
-- White backgrounds and restrained use of decoration
+## 2. Reference Scope
 
-## 2. Color Palette and Roles
+아래 파일을 주요 근거로 사용한다.
 
-### Primary colors
+- `src/views/root.html`: 사이드바, 분리형 헤더, 메인, 푸터 구조
+- `public/assets/vendor/css/rtl/core.css`: 타이포그래피, 폼, 카드, 모달, 목록의 기본 수치
+- `public/assets/vendor/css/rtl/theme-default.css`: 기본 테마 색상과 활성 메뉴 표현
+- `public/scss/_components/_variables.scss`: `260px` 사이드바, `84px` 축소 폭, `62px` 헤더
 
-| Token role | Value | Usage |
+참고 프로젝트가 `Public Sans`를 사용하더라도 이 디자인 시스템은 기존 공개 계약에 따라 Pretendard를 유지한다. 한국어 가독성과 폰트 미로딩 환경을 고려한 시스템 fallback도 유지한다.
+
+## 3. Color System
+
+### Brand and surfaces
+
+| Role | Value | Usage |
 |---|---:|---|
-| Kraken Purple | `#7132f5` | Primary CTA, brand accent, links |
-| Purple Dark | `#5741d8` | Button borders, outlined variants |
-| Purple Deep | `#5b1ecf` | Deep emphasis and active states |
-| Purple Subtle | `rgba(133, 91, 251, 0.16)` | Subtle button and selected backgrounds |
-| Near Black | `#101114` | Primary text |
+| Primary | `#7367f0` | 주요 버튼, 링크, 포커스, 선택 상태 |
+| Primary hover | `#685dd8` | hover와 강조 상태 |
+| Primary active | `#5f55c8` | pressed 상태 |
+| Primary subtle | `#e9e7fd` | subtle 버튼, 아이콘 배경 |
+| Primary soft | `#f4f3fe` | hover, 선택 후보 배경 |
+| Canvas | `#f8f7fa` | 페이지 전체 배경 |
+| Surface | `#ffffff` | 카드, 헤더, 사이드바, 폼 |
 
-### Neutral colors
+### Text and neutral
 
-| Token role | Value | Usage |
+| Role | Value | Usage |
 |---|---:|---|
-| Cool Gray | `#686b82` | Neutral emphasis and translucent borders |
-| Silver Blue | `#9497a9` | Secondary text and muted elements |
-| White | `#ffffff` | Primary surface |
-| Border Gray | `#dedee5` | Dividers and default borders |
+| Heading | `#5d596c` | 제목, 강조 텍스트 |
+| Body | `#6f6b7d` | 본문, 기본 컨트롤 텍스트 |
+| Secondary | `#a5a3ae` | 설명, placeholder, 비활성 텍스트 |
+| Neutral | `#a8aaae` | 중립 상태와 보조 요소 |
+| Border | `#dbdade` | 필드, 목록, 구분선 |
+| Disabled | `#f2f2f3` | 비활성 컨트롤 배경 |
 
-### Semantic colors
+### Semantic
 
-| Token role | Value | Usage |
-|---|---:|---|
-| Green | `#149e61` | Positive and success state |
-| Green Subtle | `rgba(20, 158, 97, 0.16)` | Success badge background |
-| Green Dark | `#026b3f` | Success badge text |
-| Neutral Subtle | `rgba(104, 107, 130, 0.12)` | Neutral badge background |
-| Neutral Dark | `#484b5e` | Neutral badge text |
+| State | Solid | Subtle |
+|---|---:|---:|
+| Success | `#28c76f` | `#ddf6e8` |
+| Info | `#00cfe8` | `#d6f7fb` |
+| Warning | `#ff9f43` | `#fff0e1` |
+| Danger | `#ea5455` | `#fce4e4` |
 
-### Token naming guidance
+색상은 반드시 `src/styles/tokens.css`의 `--ds-*` 변수로 제공한다. 컴포넌트 CSS에는 Shadow DOM 단독 로딩을 위한 동일 값의 fallback을 둔다.
 
-Implement colors as public `--ds-*` CSS variables. Recommended token names:
+### Primary 테마 공개 계약
+
+- 소비자는 HTML에서 `window.AdminDesignSystem.setTheme({ primary })`를 한 번 호출해 문서 전체 primary를 바꿀 수 있다.
+- `primary` 변경 시 primary hover, deep, subtle, soft와 focus ring도 함께 파생되어야 한다.
+- hover 색을 브랜드 가이드에 정확히 맞춰야 하면 `primaryHover`를 선택적으로 받는다.
+- 두 번째 인자로 컨테이너를 전달하면 CSS 변수 상속을 이용한 영역별 테마를 지원한다.
+- `resetTheme()`은 API가 인라인으로 설정한 값을 제거하고 `tokens.css`의 기본 Purple 테마로 복구한다.
+- 컴포넌트별 색상 속성을 추가하지 않는다. 모든 `ds-*` 요소는 같은 공개 토큰을 사용한다.
+
+## 4. Typography
+
+### Font stack
 
 ```css
-:root {
-  --ds-color-brand: #7132f5;
-  --ds-color-brand-dark: #5741d8;
-  --ds-color-brand-deep: #5b1ecf;
-  --ds-color-brand-subtle: rgb(133 91 251 / 16%);
-
-  --ds-color-text: #101114;
-  --ds-color-text-secondary: #9497a9;
-  --ds-color-neutral: #686b82;
-  --ds-color-border: #dedee5;
-  --ds-color-surface: #ffffff;
-
-  --ds-color-success: #149e61;
-  --ds-color-success-dark: #026b3f;
-  --ds-color-success-subtle: rgb(20 158 97 / 16%);
-}
+--ds-font-ui: "Pretendard Variable", Pretendard, -apple-system,
+  BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI",
+  "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
 ```
 
-Do not introduce a new purple without first extending this document and the public token scale.
+별도의 원격 폰트를 강제하지 않는다. 정확한 Pretendard 렌더링이 필요한 소비자는 폰트를 self-host하거나 `--ds-font-ui`를 재정의할 수 있다.
 
-## 3. Typography Rules
+### Type scale
 
-### Font families
+| Role | Size | Weight | Line height |
+|---|---:|---:|---:|
+| Page heading | `24px` | `500–600` | `1.37` |
+| Section heading | `20px` | `500` | `1.37` |
+| Card / modal heading | `18px` | `500` | `1.37–1.47` |
+| Body / control | `15px` | `400–500` | `1.47` |
+| Caption | `14px` | `400–500` | `1.47` |
+| Form label | `13px` | `500` | `1.5` |
+| Small metadata | `12px` | `400–500` | `1.5` |
 
-- **Display:** `Pretendard Variable` and `Pretendard`, with Korean-capable system font fallbacks
-- **UI and body:** `Pretendard Variable` and `Pretendard`, with the same fallback stack for consistent rendering
+- 데이터 화면에서 과도하게 큰 제목을 사용하지 않는다.
+- 버튼과 입력은 기본 `15px`를 사용한다.
+- 제목과 본문은 색상과 굵기로 구분하며 과도한 negative tracking을 사용하지 않는다.
 
-```css
-:root {
-  --ds-font-display: "Pretendard Variable", Pretendard, -apple-system,
-    BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI",
-    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
-  --ds-font-ui: "Pretendard Variable", Pretendard, -apple-system,
-    BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI",
-    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
-}
-```
-
-Pretendard is distributed under the SIL Open Font License 1.1. The design system defines its font-family contract through public CSS variables, but does not require a remote CDN. Applications may self-host the Pretendard webfont or override `--ds-font-display` and `--ds-font-ui`; the fallback stack must remain usable when the webfont is not loaded.
-
-### Type hierarchy
-
-| Role | Font | Size | Weight | Line height | Letter spacing |
-|---|---|---:|---:|---:|---:|
-| Display Hero | Display | `48px` | `700` | `1.17` | `-1px` |
-| Section Heading | Display | `36px` | `700` | `1.22` | `-0.5px` |
-| Sub-heading | Display | `28px` | `700` | `1.29` | `-0.5px` |
-| Feature Title | UI | `22px` | `600` | `1.20` | `normal` |
-| Body | UI | `16px` | `400` | `1.38` | `normal` |
-| Body Medium | UI | `16px` | `500` | `1.38` | `normal` |
-| Button | UI | `16px` | `500–600` | `1.38` | `normal` |
-| Caption | UI | `14px` | `400–700` | `1.43–1.71` | `normal` |
-| Small | UI | `12px` | `400–500` | `1.33` | `normal` |
-| Micro | UI | `7px` | `500` | `1.00` | uppercase |
-
-### Typography guidance
-
-- Use the display family only for hero and section-level headings.
-- Use the UI family for controls, navigation, labels, body text, and data-heavy interfaces.
-- Maintain negative tracking only on display headings.
-- Avoid using the `7px` micro style for essential information or interactive labels.
-- Body copy must remain readable when the Pretendard webfont is unavailable.
-
-## 4. Component Styling
-
-### Buttons
-
-All buttons use the UI font and must retain a visible focus state. Buttons use a maximum radius of `12px`; do not turn standard actions into pill buttons.
-
-#### Primary Purple
-
-- Background: `#7132f5`
-- Text: `#ffffff`
-- Padding: `13px 16px`
-- Border radius: `12px`
-- Recommended hover: `#5741d8`
-- Recommended active: `#5b1ecf`
-
-#### Purple Outlined
-
-- Background: `#ffffff`
-- Text: `#5741d8`
-- Border: `1px solid #5741d8`
-- Border radius: `12px`
-
-#### Purple Subtle
-
-- Background: `rgba(133, 91, 251, 0.16)`
-- Text: `#7132f5`
-- Padding: `8px`
-- Border radius: `12px`
-
-#### White Button
-
-- Background: `#ffffff`
-- Text: `#101114`
-- Border radius: `10px`
-- Shadow: `rgba(0, 0, 0, 0.03) 0 4px 24px`
-
-#### Secondary Gray
-
-- Background: `rgba(148, 151, 169, 0.08)`
-- Text: `#101114`
-- Border radius: `12px`
-
-#### Button state guidance
-
-- Hover and active states must preserve sufficient text contrast.
-- Disabled buttons must look inactive and must not respond to interaction.
-- Loading buttons should preserve their width to avoid layout shift.
-- Icon-only buttons still follow the radius rule and require an accessible name.
-
-### Badges
-
-#### Success badge
-
-- Background: `rgba(20, 158, 97, 0.16)`
-- Text: `#026b3f`
-- Border radius: `6px`
-
-#### Neutral badge
-
-- Background: `rgba(104, 107, 130, 0.12)`
-- Text: `#484b5e`
-- Border radius: `8px`
-
-Badges communicate status and metadata. Do not use badges as buttons unless the component explicitly implements interactive semantics and keyboard behavior.
-
-## 5. Layout Principles
+## 5. Density, Spacing, and Radius
 
 ### Spacing scale
 
-Use only values from the following scale unless a component has a documented structural requirement:
-
 ```text
-1px, 2px, 3px, 4px, 5px, 6px, 8px, 10px, 12px,
-13px, 15px, 16px, 20px, 24px, 25px
+2px, 4px, 6px, 8px, 10px, 12px, 14px, 16px,
+20px, 24px, 32px
 ```
 
-Recommended semantic mapping:
-
-| Role | Value |
+| Usage | Value |
 |---|---:|
-| Hairline gap | `1px–3px` |
-| Compact control gap | `4px–8px` |
-| Default inline gap | `10px–12px` |
-| Control padding | `13px–16px` |
-| Section or card gap | `20px–25px` |
+| Label to control | `4px` |
+| Compact inline gap | `8px–10px` |
+| Button group | `8px–12px` |
+| Card inner padding | `24px` |
+| Main content padding | `24px` |
 
-### Border radius scale
+### Radius scale
 
-```text
-3px, 6px, 8px, 10px, 12px, 16px, 9999px, 50%
-```
+| Token | Value | Usage |
+|---|---:|---|
+| Extra small | `4px` | 작은 버튼, badge |
+| Default | `6px` | 버튼, 입력, 카드, 헤더, 모달 |
+| Large | `8px` | 특별히 큰 surface에만 사용 |
+| Pill | `9999px` | badge나 상태 표시 전용 |
+| Circle | `50%` | avatar, 원형 아이콘 전용 |
 
-- `3px–8px`: badges, small fields, compact elements
-- `10px–12px`: buttons and standard controls
-- `16px`: cards, panels, and larger surfaces
-- `9999px`: tags or explicitly pill-shaped metadata only
-- `50%`: circular avatars and icon surfaces only
+표준 버튼과 카드에 `12px` 이상의 둥근 반경을 사용하지 않는다.
 
-## 6. Depth and Elevation
+## 6. Elevation
 
-Use shadows sparingly. Borders and surface contrast should establish most hierarchy.
-
-| Level | Value | Suggested usage |
+| Level | Value | Usage |
 |---|---|---|
-| Subtle | `rgba(0, 0, 0, 0.03) 0 4px 24px` | Floating cards and white buttons |
-| Micro | `rgba(16, 24, 40, 0.04) 0 1px 4px` | Inputs and compact surfaces |
+| Micro | `0 2px 4px rgb(165 163 174 / 30%)` | 헤더, 버튼, 사이드바 |
+| Card | `0 4px 18px rgb(75 70 92 / 10%)` | 카드와 패널 |
+| Modal | `0 5px 20px rgb(75 70 92 / 40%)` | 모달 |
 
-- Do not stack multiple strong shadows.
-- Overlays may use a stronger elevation only when needed to separate them from page content.
-- Shadow opacity should remain restrained on white surfaces.
+- 필드에는 기본 그림자를 넣지 않고 경계선으로 구분한다.
+- 카드 기본 border는 투명하게 유지하고 그림자로 surface를 구분한다.
+- 선택/포커스 상태에서는 색상 또는 focus ring을 사용하며 그림자를 중첩하지 않는다.
 
-## 7. Do and Do Not
+## 7. Layout Components
 
-### Do
+### Side navigation
 
-- Use Kraken Purple (`#7132f5`) for primary calls to action and links.
-- Apply a `12px` radius to standard buttons.
-- Use the display font role for headings and the UI font role for controls and body copy.
-- Use white surfaces, near-black text, and the defined cool neutral scale.
-- Use green only for positive or success semantics.
-- Prefer CSS variables so both React and Shadow DOM builds share the same theme contract.
+- 펼침 너비: `260px`
+- 축소 너비: `84px`
+- 흰색 surface와 micro shadow
+- 메뉴 링크: `15px`, 세로 padding `8px`, 반경 `6px`
+- hover: `#f8f8f8`
+- 현재 항목: 보라색 gradient와 흰색 텍스트
+- 데스크톱 기준 `1200px` 아래에서는 제품 레이아웃이 off-canvas 또는 숨김 정책을 결정한다.
 
-### Do not
+### Header
 
-- Do not use pill styling for standard buttons.
-- Do not introduce purples outside the documented scale.
-- Do not use large, dark shadows as a default elevation treatment.
-- Do not rely on Pretendard being installed locally; load it as a webfont when exact typography is required.
-- Do not remove Korean-capable system fonts from the fallback stack.
-- Do not expose Shadow DOM implementation classes as public theming APIs.
+- 높이: `62px`
+- 콘텐츠에서 `16px 24px` 떨어진 detached surface
+- 반투명 흰색, `6px` 반경, micro shadow, 약한 blur
+- 화면 제목은 `18px/500`; 설명은 `13px`
 
-## 8. Responsive Behavior
+### Main
 
-Use the following reference breakpoints:
+- 캔버스는 `#f8f7fa`
+- 기본 콘텐츠 padding은 `24px`, 모바일은 `16px`
+- 데이터 화면은 유동 너비를 우선하고 필요할 때만 `--ds-layout-content-max`를 사용한다.
+
+### Footer
+
+- 기본 높이 `56px`
+- 캔버스에 자연스럽게 이어지는 투명 배경
+- `13px` 보조 텍스트 사용
+
+## 8. Component Rules
+
+### Button
+
+- 기본 높이: `38px`
+- padding: `9px 20px`
+- 글자: `15px/500`
+- 반경: `6px`
+- Primary: `#7367f0`, hover `#685dd8`, active `#5f55c8`
+- Outlined hover는 `#f4f3fe`; subtle 배경은 `#e9e7fd`
+- disabled opacity는 `0.65`
+
+### Input, DateTime, Select
+
+- 기본 높이: `38px`
+- padding: `7px 14px`
+- 글자: `15px`; label은 `13px/500`
+- border: `1px solid #dbdade`
+- focus: `#7367f0` border와 16% focus ring
+- 기본 shadow는 사용하지 않는다.
+- disabled 배경은 `#f2f2f3`
+
+### Card
+
+- 흰색 surface, `6px` 반경, 기본 border 없음
+- shadow: Card elevation
+- header/body/footer의 기본 padding은 `24px`
+- 제목 `18px/500`, 설명 `13px`
+- interactive hover는 1px 상승과 보라색 border를 허용한다.
+
+### List
+
+- border와 반경 `6px`
+- 항목 padding `9px 20px`
+- hover는 `#f4f3fe` 배경과 primary 텍스트
+- 선택형 목록은 마우스와 Enter/Space 키를 모두 지원한다.
+
+### Alert
+
+- padding `11px 14px`, 반경 `6px`
+- semantic solid 색상을 텍스트에, subtle 색상을 배경과 border에 사용한다.
+- danger와 warning은 `role="alert"`; info와 success는 `role="status"`를 유지한다.
+
+### DropBox
+
+- 최소 높이 `160px`, `6px` 반경, dashed border
+- hover와 drag 상태에 primary border와 `#f4f3fe` 배경 사용
+- 파일 이름은 primary 색상으로 강조한다.
+
+### Modal
+
+- 기본 너비 `560px`, padding `24px`, 반경 `6px`
+- 헤더와 footer에 불필요한 divider를 두지 않는다.
+- 배경은 `rgb(75 70 92 / 48%)`; modal elevation을 사용한다.
+- 긴 콘텐츠는 viewport 안에서 스크롤되어야 한다.
+
+## 9. Responsive Breakpoints
+
+참고 백오피스와 Bootstrap 레이아웃에 맞춰 다음 값을 기준으로 검증한다.
 
 | Name | Width |
 |---|---:|
-| Mobile small | `375px` |
-| Mobile large | `425px` |
-| Small | `640px` |
+| Mobile | `375px` |
+| Small | `576px` |
 | Tablet | `768px` |
-| Desktop | `1024px` |
-| Desktop large | `1280px` |
-| Wide | `1536px` |
+| Desktop | `992px` |
+| Navigation collapse | `1200px` |
+| Wide | `1400px` |
 
-### Responsive guidance
+모든 공개 컴포넌트는 최소 `375px`, `768px`, `1280px`에서 overflow와 접근성을 확인한다.
 
-- Components should be fluid by default and avoid fixed page-level widths.
-- Validate core components at `375px`, `768px`, and `1280px` at minimum.
-- Touch targets should remain usable on mobile even when the visual component is compact.
-- Modal content must fit within the viewport and remain scrollable when content is long.
-- Typography may scale down responsively, but semantic hierarchy must remain intact.
+## 10. Do and Do Not
 
-## 9. Agent Prompt Guide
+### Do
 
-### Quick color reference
+- 관리 화면의 정보 밀도에 맞는 `15px` 컨트롤과 `6px` 반경을 사용한다.
+- 캔버스, surface, heading, body 색상 역할을 분리한다.
+- 선택·포커스·주요 액션에만 primary를 집중한다.
+- Pretendard와 한국어 system fallback을 유지한다.
+- React와 Shadow DOM이 동일한 CSS 원본을 공유하게 한다.
 
-- Brand: Kraken Purple (`#7132f5`)
-- Dark variant: `#5741d8`
-- Deep variant: `#5b1ecf`
-- Primary text: Near Black (`#101114`)
-- Secondary text: `#9497a9`
-- Background: White (`#ffffff`)
-- Success: Green (`#149e61`)
+### Do not
 
-### Example component prompts
+- Kraken 명칭이나 이전 `#7132f5` 색상에 의존하지 않는다.
+- 표준 컨트롤을 pill 또는 큰 마케팅 UI처럼 만들지 않는다.
+- 입력 필드마다 그림자를 추가하지 않는다.
+- Bootstrap/Vuexy 내부 클래스 이름을 공개 API로 노출하지 않는다.
+- 참고 프로젝트의 CSS를 그대로 복사하거나 런타임 의존성으로 추가하지 않는다.
 
-```text
-Create a hero on a white background. Use the display font at 48px,
-weight 700, line-height 1.17, and letter-spacing -1px. Add a primary
-purple CTA using #7132f5, a 12px radius, and 13px 16px padding.
-```
+## 11. Implementation Checklist
 
-```text
-Create a compact success badge using rgba(20,158,97,0.16) for the
-background, #026b3f for text, a 6px radius, and the 12px UI text style.
-```
-
-```text
-Create an outlined secondary action with a white background, #5741d8
-text and border, a 12px radius, and a clear keyboard focus state.
-```
-
-## 10. Implementation Checklist
-
-When applying this visual system to a component:
-
-- Map every color to an existing `--ds-*` token.
-- Use the correct display or UI typography role.
-- Select spacing and radius values from the documented scales.
-- Implement hover, active, focus, disabled, error, and loading states as applicable.
-- Verify color contrast and keyboard operation.
-- Add or update the Storybook stories for important visual states.
-- Confirm that React CSS and Shadow DOM CSS render consistently.
-- Validate at the minimum responsive widths of `375px`, `768px`, and `1280px`.
-- Update this document before introducing a new foundational visual token.
+- 모든 색상과 크기가 공개 `--ds-*` 토큰 또는 명시적인 컴포넌트 구조 값에 매핑되어 있는가?
+- hover, active, focus, disabled, error 상태가 정의되어 있는가?
+- `ds-*` Shadow DOM에서도 token fallback이 적용되는가?
+- React와 Vanilla HTML에서 동일한 밀도와 시각 결과가 나오는가?
+- Storybook의 기본 canvas가 `#f8f7fa`로 설정되어 있는가?
+- `375px`, `768px`, `1280px`에서 레이아웃이 깨지지 않는가?
+- 공개 토큰 또는 사용법이 바뀌면 README도 함께 갱신했는가?

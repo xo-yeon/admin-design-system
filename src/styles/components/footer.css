@@ -1,0 +1,4 @@
+:host { display: block; font-family: var(--ds-font-ui, "Pretendard Variable", Pretendard, system-ui, sans-serif); }
+.ds-footer { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 14px 24px; color: var(--ds-color-text, #6f6b7d); background: transparent; font-size: 13px; }
+.ds-footer__actions { display: flex; gap: 12px; }
+@media (max-width: 640px) { .ds-footer { align-items: flex-start; flex-direction: column; padding-inline: 16px; } }

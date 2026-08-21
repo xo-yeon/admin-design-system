@@ -1,5 +1,6 @@
 import { createRoot, type Root } from "react-dom/client";
 import type { ReactNode } from "react";
+import "../theme";
 
 export abstract class ReactCustomElement extends HTMLElement {
   private reactRoot: Root | null = null;

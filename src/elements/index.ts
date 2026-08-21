@@ -1,3 +1,14 @@
 export { DsButtonElement } from "./ds-button";
 export { DsInputElement } from "./ds-input";
 export { DsModalElement } from "./ds-modal";
+export { DsSelectElement } from "./ds-select";
+export { DsDateTimeElement } from "./ds-date-time";
+export { DsDropBoxElement } from "./ds-drop-box";
+export { DsCardElement } from "./ds-card";
+export { DsListElement } from "./ds-list";
+export { DsAlertElement } from "./ds-alert";
+export { DsSpinnerElement } from "./ds-spinner";
+export { DsSideNavigationElement } from "./ds-side-navigation";
+export { DsHeaderElement } from "./ds-header";
+export { DsFooterElement } from "./ds-footer";
+export { DsMainElement } from "./ds-main";

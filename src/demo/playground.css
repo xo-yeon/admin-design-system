@@ -7,7 +7,7 @@
 body {
   margin: 0;
   color: var(--ds-color-text);
-  background: var(--ds-color-surface);
+  background: var(--ds-color-canvas);
   font-family: var(--ds-font-ui);
 }
 
@@ -19,23 +19,24 @@ body {
 .eyebrow {
   margin: 0;
   color: var(--ds-color-brand);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.43;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 h1 {
-  margin: 8px 0;
+  margin: 6px 0;
   font-family: var(--ds-font-display);
-  font-size: clamp(36px, 6vw, 48px);
-  line-height: 1.17;
-  letter-spacing: -1px;
+  color: var(--ds-color-heading);
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 600;
+  line-height: 1.37;
 }
 
 .playground > p:not(.eyebrow) {
   color: var(--ds-color-neutral);
-  font-size: 16px;
-  line-height: 1.38;
+  font-size: 15px;
+  line-height: 1.47;
 }
 
 .panel {

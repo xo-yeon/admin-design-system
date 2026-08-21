@@ -12,6 +12,7 @@
     "src/react",
     "src/elements",
     "src/entries",
+    "src/theme.ts",
     "src/standalone.ts"
   ],
   "exclude": ["src/**/*.stories.ts", "src/**/*.stories.tsx"]

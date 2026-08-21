@@ -1,0 +1,129 @@
+<script>
+  (() => {
+    const translations = new Map([
+      ["Get started", "시작하기"],
+      ["Level up", "다음 단계"],
+      ["Become an expert", "전문가 되기"],
+      ["Storybook basics", "Storybook 기본"],
+      ["Development", "개발"],
+      ["Document", "문서화"],
+      ["Share", "공유"],
+      ["Testing", "테스트"],
+      ["Set up with AI", "AI로 설정하기"],
+      ["Take the guided tour", "사용 안내 둘러보기"],
+      ["Complete the onboarding survey", "시작 설문 완료하기"],
+      ["Render your first component", "첫 컴포넌트 렌더링"],
+      ["Add 5 components", "컴포넌트 5개 추가"],
+      ["Add 20 stories", "스토리 20개 추가"],
+      ["See what's new", "새로운 기능 확인"],
+      ["Change a story with Controls", "Controls로 스토리 변경"],
+      ["Check responsiveness with Viewports", "Viewports로 반응형 확인"],
+      ["Group your components", "컴포넌트 그룹화"],
+      ["Automatically document your components", "컴포넌트 문서 자동 생성"],
+      ["Custom content with MDX", "MDX로 사용자 정의 문서 작성"],
+      ["Install Docs addon", "Docs 애드온 설치"],
+      ["Share your Storybook for feedback", "피드백을 위해 Storybook 공유"],
+      ["Publish your Storybook for feedback", "피드백을 위한 Storybook 게시"],
+      ["Test your components", "컴포넌트 테스트"],
+      ["Test functionality with interactions", "상호작용으로 기능 테스트"],
+      ["Install Vitest addon", "Vitest 애드온 설치"],
+      ["Start a test run", "테스트 실행 시작"],
+      ["Run accessibility tests", "접근성 테스트 실행"],
+      ["Install Accessibility addon", "접근성 애드온 설치"],
+      ["Run visual tests", "시각적 테스트 실행"],
+      ["Install Visual Tests addon", "Visual Tests 애드온 설치"],
+      ["Generate a coverage report", "커버리지 보고서 생성"],
+      ["Automate tests in CI", "CI에서 테스트 자동화"],
+      ["Open full guide", "전체 안내 열기"],
+      ["Remove from sidebar", "사이드바에서 제거"],
+      ["Copy prompt", "프롬프트 복사"],
+      ["Start", "시작"],
+      ["Open", "열기"],
+      ["Go", "이동"],
+      ["Guide", "사용 안내"],
+      ["Your work here is done!", "모든 안내 항목을 완료했습니다!"],
+      ["Show in sidebar", "사이드바에 표시"],
+    ]);
+
+    const guideIntroduction =
+      "Whether you're just getting started or looking for ways to level up, this checklist will help you make the most of your Storybook.";
+    translations.set(
+      guideIntroduction,
+      "Storybook을 처음 시작하거나 다음 단계로 발전할 때 필요한 항목을 이 체크리스트에서 확인할 수 있습니다.",
+    );
+
+    function translateValue(value) {
+      const trimmed = value.trim();
+      const direct = translations.get(trimmed);
+      if (direct) return value.replace(trimmed, direct);
+
+      if (trimmed.startsWith("Open onboarding guide for ")) {
+        const label = trimmed.slice("Open onboarding guide for ".length);
+        return `${translations.get(label) ?? label} 안내 열기`;
+      }
+      if (/^\d+% completed$/.test(trimmed)) {
+        return trimmed.replace(" completed", " 완료");
+      }
+      if (trimmed === "Open onboarding guide") return "시작 안내 열기";
+      if (trimmed === "Expand onboarding guide") return "시작 안내 펼치기";
+      if (trimmed === "Collapse onboarding guide") return "시작 안내 접기";
+      if (trimmed === "Onboarding guide menu") return "시작 안내 메뉴";
+
+      return value;
+    }
+
+    function translateRoot(root) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+      for (const node of textNodes) {
+        const translated = translateValue(node.nodeValue ?? "");
+        if (translated !== node.nodeValue) node.nodeValue = translated;
+      }
+
+      const elements = [root, ...root.querySelectorAll("*")];
+      for (const element of elements) {
+        for (const attribute of ["aria-label", "title"]) {
+          const value = element.getAttribute?.(attribute);
+          if (!value) continue;
+          const translated = translateValue(value);
+          if (translated !== value) element.setAttribute(attribute, translated);
+        }
+      }
+    }
+
+    let scheduled = false;
+    function applyTranslations() {
+      scheduled = false;
+      const widget = document.getElementById("storybook-checklist-widget");
+      if (widget) translateRoot(widget);
+
+      if (window.location.search.includes("/settings/guide")) {
+        const guide = document.getElementById("main-content-wrapper");
+        if (guide) translateRoot(guide);
+      }
+    }
+
+    function scheduleTranslations() {
+      if (scheduled) return;
+      scheduled = true;
+      queueMicrotask(applyTranslations);
+    }
+
+    function start() {
+      new MutationObserver(scheduleTranslations).observe(document.body, {
+        subtree: true,
+        childList: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: ["aria-label", "title"],
+      });
+      window.addEventListener("popstate", scheduleTranslations);
+      scheduleTranslations();
+    }
+
+    if (document.body) start();
+    else window.addEventListener("DOMContentLoaded", start, { once: true });
+  })();
+</script>

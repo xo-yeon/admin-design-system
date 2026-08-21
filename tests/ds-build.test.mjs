@@ -24,10 +24,10 @@ describe("ds-build", () => {
     expect(
       [
         ...detectComponents(
-          '<DS-BUTTON></DS-BUTTON><script>"ds-modal"; "ds-button-group"</script>',
+          '<DS-BUTTON></DS-BUTTON><ds-select></ds-select><script>"ds-modal"; "ds-button-group"</script>',
         ),
       ],
-    ).toEqual(["button", "modal"]);
+    ).toEqual(["button", "select", "modal"]);
   });
 
   it("copies only detected components and removes stale build assets", async () => {
@@ -51,6 +51,9 @@ describe("ds-build", () => {
     expect(await readFile(join(outputDirectory, "loader.js"), "utf8")).toBe(
       'import "./elements/button.js";\nimport "./elements/input.js";\n',
     );
+    await expect(
+      readFile(join(outputDirectory, "elements", "theme.js"), "utf8"),
+    ).resolves.toContain("AdminDesignSystem");
     await expect(readFile(join(outputDirectory, "elements", "modal.js"))).rejects.toThrow();
 
     await writeFile(
@@ -82,8 +85,13 @@ async function createPackageFixture() {
   await mkdir(sharedDirectory, { recursive: true });
   await writeFile(join(packageRoot, "dist", "tokens.css"), ":root {}\n", "utf8");
   await writeFile(
+    join(elementsDirectory, "theme.js"),
+    "window.AdminDesignSystem = { setTheme() {} };\n",
+    "utf8",
+  );
+  await writeFile(
     join(sharedDirectory, "runtime.js"),
-    "export const runtime = true;\n",
+    'import "../theme.js";\nexport const runtime = true;\n',
     "utf8",
   );
 

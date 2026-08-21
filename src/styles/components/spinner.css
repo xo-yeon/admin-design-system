@@ -1,0 +1,7 @@
+:host { display: inline-block; font-family: var(--ds-font-ui, "Pretendard Variable", Pretendard, system-ui, sans-serif); }
+.ds-spinner-wrap { display: inline-flex; align-items: center; gap: 8px; color: var(--ds-color-text, #6f6b7d); font-size: 13px; }
+.ds-spinner { box-sizing: border-box; display: inline-block; width: 24px; height: 24px; border: 3px solid var(--ds-color-brand-subtle, #e9e7fd); border-top-color: var(--ds-color-brand, #7367f0); border-radius: 50%; animation: ds-spin 700ms linear infinite; }
+.ds-spinner[data-size="sm"] { width: 16px; height: 16px; border-width: 2px; }
+.ds-spinner[data-size="lg"] { width: 36px; height: 36px; border-width: 4px; }
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ds-spinner { animation-duration: 1400ms; } }

@@ -2,6 +2,7 @@ import { Modal } from "../react/Modal";
 import buttonStyles from "../styles/components/button.css?inline";
 import modalStyles from "../styles/components/modal.css?inline";
 import { ReactCustomElement, registerElement } from "./ReactCustomElement";
+import { dispatchDsEvent } from "./events";
 
 export class DsModalElement extends ReactCustomElement {
   static observedAttributes = ["open", "heading"];
@@ -24,11 +25,9 @@ export class DsModalElement extends ReactCustomElement {
         open={this.open}
         heading={this.getAttribute("heading") ?? "알림"}
         portalTarget={this.shadowRoot ?? undefined}
-        onClose={() => {
+        onClose={(reason) => {
           this.open = false;
-          this.dispatchEvent(
-            new CustomEvent("ds-close", { bubbles: true, composed: true }),
-          );
+          dispatchDsEvent(this, "ds-close", { reason });
         }}
       >
         <slot />

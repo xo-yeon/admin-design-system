@@ -1,0 +1,7 @@
+:host { display: block; font-family: var(--ds-font-ui, "Pretendard Variable", Pretendard, system-ui, sans-serif); }
+.ds-list { box-sizing: border-box; display: grid; margin: 0; padding: 0; overflow: hidden; color: var(--ds-color-text, #6f6b7d); border: 1px solid var(--ds-color-border, #dbdade); border-radius: var(--ds-radius-control, 6px); background: var(--ds-color-surface, #fff); font-size: 15px; list-style: none; }
+.ds-list > li, .ds-list > slot::slotted(li) { box-sizing: border-box; padding: 9px 20px; border-bottom: 1px solid var(--ds-color-border, #dbdade); list-style: none; }
+.ds-list > li:last-child, .ds-list > slot::slotted(li:last-child) { border-bottom: 0; }
+.ds-list[data-selectable="true"] > li, .ds-list[data-selectable="true"] > slot::slotted(li) { cursor: pointer; }
+.ds-list[data-selectable="true"] > li:hover, .ds-list[data-selectable="true"] > slot::slotted(li:hover) { color: var(--ds-color-brand, #7367f0); background: var(--ds-color-brand-soft, #f4f3fe); }
+.ds-list[data-selectable="true"] > li:focus-visible, .ds-list[data-selectable="true"] > slot::slotted(li:focus-visible) { z-index: 1; outline: none; box-shadow: inset var(--ds-focus-ring, 0 0 0 3px rgb(115 103 240 / 16%)); }

@@ -6,9 +6,11 @@ export interface ModalProps {
   open: boolean;
   heading: string;
   children?: ReactNode;
-  onClose?: () => void;
+  onClose?: (reason: ModalCloseReason) => void;
   portalTarget?: Element | DocumentFragment;
 }
+
+export type ModalCloseReason = "escape" | "backdrop" | "close-button";
 
 export function Modal({ open, heading, children, onClose, portalTarget }: ModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -18,7 +20,7 @@ export function Modal({ open, heading, children, onClose, portalTarget }: ModalP
 
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose?.();
+      if (event.key === "Escape") onClose?.("escape");
     };
 
     document.addEventListener("keydown", onKeyDown);
@@ -37,7 +39,7 @@ export function Modal({ open, heading, children, onClose, portalTarget }: ModalP
       className="ds-modal-backdrop"
       part="backdrop"
       role="presentation"
-      onMouseDown={onClose}
+      onMouseDown={() => onClose?.("backdrop")}
     >
       <section
         className="ds-modal"
@@ -54,7 +56,7 @@ export function Modal({ open, heading, children, onClose, portalTarget }: ModalP
             part="close-button"
             variant="subtle"
             aria-label="닫기"
-            onClick={onClose}
+            onClick={() => onClose?.("close-button")}
           >
             ×
           </Button>

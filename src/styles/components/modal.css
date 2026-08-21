@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background: rgb(16 17 20 / 48%);
+  background: rgb(75 70 92 / 48%);
   font-family: var(
     --ds-font-ui,
     "Pretendard Variable",
@@ -16,14 +16,14 @@
 }
 
 .ds-modal {
-  width: min(520px, 100%);
+  width: min(560px, 100%);
   max-height: calc(100vh - 48px);
   overflow: auto;
-  color: var(--ds-color-text, #101114);
-  border: 1px solid var(--ds-color-border, #dedee5);
-  border-radius: var(--ds-radius-surface, 16px);
+  color: var(--ds-color-text, #6f6b7d);
+  border: 0;
+  border-radius: var(--ds-radius-surface, 6px);
   background: var(--ds-color-surface, #fff);
-  box-shadow: var(--ds-shadow-modal, rgb(16 17 20 / 12%) 0 24px 64px);
+  box-shadow: var(--ds-shadow-modal, 0 5px 20px rgb(75 70 92 / 40%));
 }
 
 .ds-modal__header {
@@ -31,8 +31,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--ds-color-border, #dedee5);
+  padding: 20px 24px 4px;
 }
 
 .ds-modal__header h2 {
@@ -44,17 +43,17 @@
     system-ui,
     sans-serif
   );
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.25px;
+  color: var(--ds-color-heading, #5d596c);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.47;
 }
 
 .ds-modal__body {
   padding: 24px;
-  color: var(--ds-color-neutral, #686b82);
-  font-size: 16px;
-  line-height: 1.38;
+  color: var(--ds-color-text, #6f6b7d);
+  font-size: 15px;
+  line-height: 1.47;
 }
 
 @media (max-width: 425px) {

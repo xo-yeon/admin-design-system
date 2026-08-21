@@ -11,11 +11,11 @@
 
 .ds-button {
   box-sizing: border-box;
-  min-height: 48px;
-  padding: 13px 16px;
+  min-height: var(--ds-control-height, 38px);
+  padding: 9px 20px;
   border: 1px solid transparent;
-  border-radius: var(--ds-radius-control, 12px);
-  font: 600 16px/1.375 var(
+  border-radius: var(--ds-radius-control, 6px);
+  font: 500 15px/1.125 var(
     --ds-font-ui,
     "Pretendard Variable",
     Pretendard,
@@ -25,77 +25,78 @@
   text-align: center;
   cursor: pointer;
   transition:
-    color var(--ds-transition-fast, 140ms ease),
-    background-color var(--ds-transition-fast, 140ms ease),
-    border-color var(--ds-transition-fast, 140ms ease),
-    box-shadow var(--ds-transition-fast, 140ms ease),
-    transform var(--ds-transition-fast, 140ms ease),
-    opacity var(--ds-transition-fast, 140ms ease);
+    color var(--ds-transition-fast, 150ms ease-in-out),
+    background-color var(--ds-transition-fast, 150ms ease-in-out),
+    border-color var(--ds-transition-fast, 150ms ease-in-out),
+    box-shadow var(--ds-transition-fast, 150ms ease-in-out),
+    transform var(--ds-transition-fast, 150ms ease-in-out),
+    opacity var(--ds-transition-fast, 150ms ease-in-out);
 }
 
 .ds-button[data-variant="primary"] {
   color: #fff;
-  background: var(--ds-color-brand, #7132f5);
+  background: var(--ds-color-brand, #7367f0);
+  box-shadow: var(--ds-shadow-micro, 0 2px 4px rgb(165 163 174 / 30%));
 }
 
 .ds-button[data-variant="primary"]:hover {
-  background: var(--ds-color-brand-dark, #5741d8);
+  background: var(--ds-color-brand-dark, #685dd8);
 }
 
 .ds-button[data-variant="primary"]:active {
-  background: var(--ds-color-brand-deep, #5b1ecf);
+  background: var(--ds-color-brand-deep, #5f55c8);
 }
 
 .ds-button[data-variant="outlined"] {
-  color: var(--ds-color-brand-dark, #5741d8);
-  border-color: var(--ds-color-brand-dark, #5741d8);
+  color: var(--ds-color-brand, #7367f0);
+  border-color: var(--ds-color-brand, #7367f0);
   background: var(--ds-color-surface, #fff);
 }
 
 .ds-button[data-variant="outlined"]:hover {
-  background: var(--ds-color-brand-subtle, rgb(133 91 251 / 16%));
+  background: var(--ds-color-brand-soft, #f4f3fe);
 }
 
 .ds-button[data-variant="subtle"] {
-  min-height: 40px;
-  padding: 8px 12px;
-  color: var(--ds-color-brand, #7132f5);
-  background: var(--ds-color-brand-subtle, rgb(133 91 251 / 16%));
+  min-height: 34px;
+  padding: 7px 12px;
+  color: var(--ds-color-brand, #7367f0);
+  background: var(--ds-color-brand-subtle, #e9e7fd);
 }
 
 .ds-button[data-variant="subtle"]:hover {
-  color: var(--ds-color-brand-deep, #5b1ecf);
-  background: rgb(133 91 251 / 24%);
+  color: var(--ds-color-brand-dark, #685dd8);
+  background: #dddbfb;
 }
 
 .ds-button[data-variant="white"] {
-  color: var(--ds-color-text, #101114);
-  border-radius: var(--ds-radius-lg, 10px);
+  color: var(--ds-color-heading, #5d596c);
+  border-radius: var(--ds-radius-lg, 6px);
   background: var(--ds-color-surface, #fff);
-  box-shadow: var(--ds-shadow-subtle, rgb(0 0 0 / 3%) 0 4px 24px);
+  box-shadow: var(--ds-shadow-micro, 0 2px 4px rgb(165 163 174 / 30%));
 }
 
 .ds-button[data-variant="white"]:hover {
-  background: #fafafa;
+  background: var(--ds-color-secondary-subtle, #f8f8f8);
 }
 
 .ds-button[data-variant="secondary"] {
-  color: var(--ds-color-text, #101114);
-  background: var(--ds-color-secondary-subtle, rgb(148 151 169 / 8%));
+  color: var(--ds-color-heading, #5d596c);
+  background: var(--ds-color-neutral-subtle, #f4f4f5);
 }
 
 .ds-button[data-variant="secondary"]:hover {
-  background: var(--ds-color-neutral-subtle, rgb(104 107 130 / 12%));
+  background: #e9e9eb;
 }
 
 .ds-button[data-variant="danger"] {
   color: #fff;
-  background: var(--ds-color-danger, #d92d20);
+  background: var(--ds-color-danger, #ea5455);
 }
 
 .ds-button:focus-visible {
   outline: none;
-  box-shadow: var(--ds-focus-ring, 0 0 0 3px rgb(113 50 245 / 24%));
+  box-shadow: var(--ds-focus-ring, 0 0 0 3px rgb(115 103 240 / 16%));
 }
 
 .ds-button:not(:disabled):active {
@@ -104,5 +105,5 @@
 
 .ds-button:disabled {
   cursor: not-allowed;
-  opacity: 0.48;
+  opacity: 0.65;
 }

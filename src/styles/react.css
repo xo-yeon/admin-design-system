@@ -2,3 +2,13 @@
 @import "./components/button.css";
 @import "./components/input.css";
 @import "./components/modal.css";
+@import "./components/select.css";
+@import "./components/drop-box.css";
+@import "./components/card.css";
+@import "./components/list.css";
+@import "./components/alert.css";
+@import "./components/spinner.css";
+@import "./components/side-navigation.css";
+@import "./components/header.css";
+@import "./components/footer.css";
+@import "./components/main.css";

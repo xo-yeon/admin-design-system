@@ -1,7 +1,22 @@
 import { copyFile, mkdir, readFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 
-export const availableComponents = Object.freeze(["button", "input", "modal"]);
+export const availableComponents = Object.freeze([
+  "alert",
+  "button",
+  "card",
+  "date-time",
+  "drop-box",
+  "footer",
+  "header",
+  "input",
+  "list",
+  "main",
+  "modal",
+  "select",
+  "side-navigation",
+  "spinner",
+]);
 
 export async function copyTokens(packageRoot, outputDirectory) {
   const sourceFile = join(packageRoot, "dist/tokens.css");

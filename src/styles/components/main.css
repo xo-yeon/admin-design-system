@@ -1,0 +1,8 @@
+:host { display: block; min-width: 0; }
+.ds-main { box-sizing: border-box; width: 100%; min-height: 100%; margin-inline: auto; color: var(--ds-color-text, #6f6b7d); font: 400 15px/1.47 var(--ds-font-ui, "Pretendard Variable", Pretendard, system-ui, sans-serif); }
+.ds-main[data-padded="true"] { padding: 24px; }
+.ds-main[data-max-width="sm"] { max-width: 640px; }
+.ds-main[data-max-width="md"] { max-width: 1024px; }
+.ds-main[data-max-width="lg"] { max-width: var(--ds-layout-content-max, 1280px); }
+.ds-main[data-max-width="none"] { max-width: none; }
+@media (max-width: 640px) { .ds-main[data-padded="true"] { padding: 16px; } }

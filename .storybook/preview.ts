@@ -13,13 +13,18 @@ const preview: Preview = {
       expanded: true,
     },
     backgrounds: {
-      default: "white",
+      default: "canvas",
       values: [
-        { name: "white", value: "#ffffff" },
-        { name: "soft", value: "#f8f7fb" },
-        { name: "brand", value: "#7132f5" },
-        { name: "dark", value: "#101114" },
+        { name: "canvas", value: "#f8f7fa" },
+        { name: "surface", value: "#ffffff" },
+        { name: "brand", value: "#7367f0" },
+        { name: "dark", value: "#2f2b3a" },
       ],
+    },
+    options: {
+      storySort: {
+        order: ["시작하기", "Components", "Layouts"],
+      },
     },
   },
 };

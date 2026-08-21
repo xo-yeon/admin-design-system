@@ -1,5 +1,5 @@
 :host {
-  display: inline-block;
+  display: block;
   font-family: var(
     --ds-font-ui,
     "Pretendard Variable",
@@ -11,8 +11,8 @@
 
 .ds-field {
   display: grid;
-  gap: 8px;
-  color: var(--ds-color-text, #101114);
+  gap: 4px;
+  color: var(--ds-color-text, #6f6b7d);
   font-family: var(
     --ds-font-ui,
     "Pretendard Variable",
@@ -23,22 +23,23 @@
 }
 
 .ds-field__label {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.43;
+  color: var(--ds-color-heading, #5d596c);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 .ds-input {
   box-sizing: border-box;
-  min-width: 240px;
-  min-height: 48px;
-  padding: 12px 16px;
-  color: var(--ds-color-text, #101114);
-  border: 1px solid var(--ds-color-border, #dedee5);
-  border-radius: var(--ds-radius-control, 12px);
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ds-control-height, 38px);
+  padding: 7px 14px;
+  color: var(--ds-color-text, #6f6b7d);
+  border: 1px solid var(--ds-color-border, #dbdade);
+  border-radius: var(--ds-radius-control, 6px);
   background: var(--ds-color-surface, #fff);
-  box-shadow: var(--ds-shadow-micro, rgb(16 24 40 / 4%) 0 1px 4px);
-  font: 400 16px/1.375 var(
+  font: 400 15px/1.5 var(
     --ds-font-ui,
     "Pretendard Variable",
     Pretendard,
@@ -53,26 +54,26 @@
 }
 
 .ds-input::placeholder {
-  color: var(--ds-color-text-secondary, #9497a9);
+  color: var(--ds-color-text-secondary, #a5a3ae);
 }
 
 .ds-input:focus-visible {
-  border-color: var(--ds-color-brand, #7132f5);
-  box-shadow: var(--ds-focus-ring, 0 0 0 3px rgb(113 50 245 / 24%));
+  border-color: var(--ds-color-brand, #7367f0);
+  box-shadow: var(--ds-focus-ring, 0 0 0 3px rgb(115 103 240 / 16%));
 }
 
 .ds-input[aria-invalid="true"] {
-  border-color: var(--ds-color-danger, #d92d20);
+  border-color: var(--ds-color-danger, #ea5455);
 }
 
 .ds-input:disabled {
-  color: var(--ds-color-text-secondary, #9497a9);
-  background: var(--ds-color-secondary-subtle, rgb(148 151 169 / 8%));
+  color: var(--ds-color-text-secondary, #a5a3ae);
+  background: var(--ds-color-disabled, #f2f2f3);
   cursor: not-allowed;
 }
 
 .ds-field__error {
-  color: var(--ds-color-danger, #d92d20);
+  color: var(--ds-color-danger, #ea5455);
   font-size: 12px;
   font-weight: 500;
   line-height: 1.33;
